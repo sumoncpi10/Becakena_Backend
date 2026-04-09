@@ -6,25 +6,28 @@ const {
   getUserOrders,
   getVendorOrders,
   getAllOrders,
-  updateOrderStatus
+  updateOrderStatus,
+  updateVendorOrderStatus, 
 } = require("../controllers/orderController");
 
-// ❗ FIXED PATH (আগে ভুল ছিল)
 const auth = require("../middlewares/authMiddleware");
 
-// User creates order
-router.post("/", auth(), createOrder);
+// -------------------
+// User routes
+// -------------------
+router.post("/", auth(), createOrder); // Create order
+router.get("/my-orders", auth(), getUserOrders); // User's own orders
 
-// User নিজের order দেখবে
-router.get("/my-orders", auth(), getUserOrders);
+// -------------------
+// Vendor routes
+// -------------------
+router.get("/vendor-orders", auth(["vendor"]), getVendorOrders); // Vendor's product orders
+router.put("/:orderId/product/:productId", auth(["vendor"]), updateVendorOrderStatus); // Update own product order status
 
-// Vendor নিজের products এর order দেখবে
-router.get("/vendor-orders", auth(["vendor"]), getVendorOrders);
-
-// Admin সব order দেখবে
-router.get("/", auth(["admin"]), getAllOrders);
-
-// Admin order status update করবে
-router.put("/:id", auth(["admin"]), updateOrderStatus);
+// -------------------
+// Admin routes
+// -------------------
+router.get("/", auth(["admin"]), getAllOrders); // All orders
+router.put("/:id", auth(["admin"]), updateOrderStatus); // Update any order status
 
 module.exports = router;

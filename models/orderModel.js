@@ -21,6 +21,14 @@ const orderSchema = new mongoose.Schema(
           ref: "User",
           required: true
         },
+        price: { 
+          type: Number, 
+          required: true 
+        },
+        status: {
+          type: String,
+          default: "Pending"
+        },
         quantity: {
           type: Number,
           default: 1
@@ -30,11 +38,8 @@ const orderSchema = new mongoose.Schema(
     totalPrice: {
       type: Number,
       required: true
-    },
-    status: {
-      type: String,
-      default: "Pending"
     }
+    
   },
   { timestamps: true }
 );
